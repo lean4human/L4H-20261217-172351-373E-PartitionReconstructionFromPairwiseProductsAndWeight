@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty list meets these conditions at weight zero. Any nonempty list satisfying positivity has strictly positive sum.",
+      "clause": "partition-definition",
+      "conclusion": "The predicate holds exactly for the canonical list representation of a partition of the given weight.",
+      "definitions": "For an earlier entry a and a later entry b, List.Pairwise requires b ≤ a. In a list of naturals, excluding zero makes every part positive. The sum equality sets the weight.",
+      "dependencies": "List.Pairwise, list membership and List.sum on ℕ.",
+      "hypotheses": "Weak decrease, positive parts and the prescribed sum are all required.",
+      "nonvacuity": "At weight four, both [3, 1] and [2, 2] satisfy the predicate, including weak decrease through repeated parts.",
+      "quantifiers": "The predicate takes any natural weight and any finite list of natural entries. It is applied separately to each input.",
+      "scope_and_credit": "The partition convention is stated by Ballantine, Beck and Merca in v1 §1 and used in §4. https://arxiv.org/html/2408.13346v1#S1.p1.1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-zero branch supplies the empty product one for the recursion. At positive degree an empty input supplies no choices. Choosing all positions produces one product.",
+      "clause": "positional-products",
+      "conclusion": "By induction on the input list, each positional choice contributes exactly one occurrence, with the same product as in the source.",
+      "definitions": "For positive degree, the recursion splits the subsets of positions into those containing the first position and those skipping it. Choosing the first position multiplies each degree-one-smaller tail product by its value. List concatenation accounts for both branches.",
+      "dependencies": "The local recursion uses List.map, concatenation and multiplication in ℕ.",
+      "hypotheses": "Each increasing choice of exactly the specified number of distinct positions contributes its product. Equal entries at separate positions remain separately selectable.",
+      "nonvacuity": "At degree two the three pairs from [2, 2, 1] yield one occurrence of 4 and two of 2.",
+      "quantifiers": "The image definition applies to each input list and each positive degree. The theorem instance uses degree two.",
+      "scope_and_credit": "The increasing index range and the description as monomials of the elementary symmetric polynomial in v1 §4 fix the intended final index as i_j. https://arxiv.org/html/2408.13346v1#S4.p1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty multiset represents the empty image. With exactly as many positions as the degree, the image has one occurrence.",
+      "clause": "image-multiplicity",
+      "conclusion": "Equal multisets give exactly the same image partition in the paper's convention.",
+      "definitions": "Coercing the list to Multiset ℕ forgets enumeration order and preserves each occurrence. Sorting those same occurrences would recover the source's image as a partition.",
+      "dependencies": "ballantinePositionalProducts and the list-to-multiset coercion from Mathlib.",
+      "hypotheses": "Image equality compares all product counts. The position choices can produce repeated products.",
+      "nonvacuity": "At degree two the weight-five list [2, 2, 1] repeats the product 2 because its two occurrences of the part 2 occupy different positions.",
+      "quantifiers": "The image comparison is between the two product multisets at the same fixed degree, for every admissible pair of inputs.",
+      "scope_and_credit": "The original v1 §4 specifies a multiset of parts. https://arxiv.org/html/2408.13346v1#S4.p1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At weight zero, the unique partition is empty. At each positive weight the unique singleton partition [n] has empty image. Every partition with at least two parts has a nonempty degree-two image.",
+      "clause": "empty-image",
+      "conclusion": "The recursion returns the empty list, which gives the empty multiset.",
+      "definitions": "On both recursive branches a degree larger than the current list length leaves a requested degree larger than the tail length. Induction reaches the positive-degree empty-list branch.",
+      "dependencies": "The positive-degree empty-list branch, the two recursive calls on the tail and the conversion to a multiset.",
+      "hypotheses": "The degree is positive and the number of positions is smaller than the requested degree.",
+      "nonvacuity": "At common weight two, [2] has empty image and [1, 1] has an image consisting of one occurrence of 1.",
+      "quantifiers": "For every positive degree larger than the input length, on either input.",
+      "scope_and_credit": "The short-input rule is explicit in v1 §4. https://arxiv.org/html/2408.13346v1#S4.p1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At weight zero both lists are empty and both equalities hold. At positive weight, an empty image forces the list to be the singleton [n], so a collision of equal empty images is necessarily between identical inputs.",
+      "clause": "fixed-weight-pairwise-equivalence",
+      "conclusion": "Equal pairwise product multisets imply equal partition lists. In the reverse direction, equality of the lists gives equality of the images by substitution.",
+      "definitions": "The common-weight predicate represents partitions in canonical order. The image is the multiset of products over all pairs of distinct positions.",
+      "dependencies": "The local partition and product-image definitions give the correspondence. Li's Definition 1 and Theorem 1 establish both directions for every positive weight. Uniqueness of the empty partition supplies weight zero.",
+      "hypotheses": "Both lists are partitions of the same n. The equivalence assumes the two partition predicates and permits every input length.",
+      "nonvacuity": "At weight four, [3, 1] and [2, 2] are different admissible inputs with single products 3 and 4. Taking either input twice satisfies the image-equality antecedent.",
+      "quantifiers": "Every natural weight n, including zero, and every pair of finite input lists, at degree two.",
+      "scope_and_credit": "Ballantine, Beck and Merca posed v1 Conjecture 2. Stella Jiahui Li gives the full positive-weight proof in Integers 26 (2026), A16, Theorem 1. V1 Proposition 1 covers inputs both of length at most three. https://arxiv.org/html/2408.13346v1#Thmconjecture2 https://arxiv.org/html/2408.13346v1#Thmproposition1 https://math.colgate.edu/~integers/aa16/aa16.pdf",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "56a9bbb0b16af526661082607e9c3ba1feb75ebdbc23ac8fceb097e474c91554",
+  "repository": "lean4human/L4H-20261217-172351-373E-PartitionReconstructionFromPairwiseProductsAndWeight",
+  "reviewer_operation": "site-review-Cm5R4GwWhEdUBflYZJqcDcgYpOsduUIvBJXmhw_A7z8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states all quantifiers, partition membership, the positional image with multiplicity, and both directions of v1 §4 Conjecture 2. The target adds the local degree-zero recursion base needed to evaluate positive degrees. Li's Definition 1 and Theorem 1 on pages 1–2 were checked in the journal PDF against the source and the accepted reference. The theorem covers all positive weights and all partition lengths at those weights. Its proof starts from the common weight, uses the pairwise product multiset to recover successive doubled power sums, and recovers the largest part and then the remaining parts. Equal empty images at positive weight can only come from the same singleton. At zero, the empty partition is unique and both sides of the equivalence hold. Together these give complete mathematical coverage of the frozen claim. The formal comparison is a static source review. https://arxiv.org/html/2408.13346v1#Thmconjecture2 https://math.colgate.edu/~integers/aa16/aa16.pdf",
+  "source_digest": "5591b37a730ef1495afa20c52e5e17f70ec96fb97bf8c969422ae69039bf0a3f",
+  "target_id": "proposition"
+}
