@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A partition of $n$ is a weakly decreasing list $\\lambda=(\\lambda_1,\\ldots,\\lambda_\\ell)$ of positive integers summing to $n$.",
+      "id": "partition-definition",
+      "lean_fragment": "def ballantinePartitionOfWeight (n : ℕ) (parts : List ℕ) : Prop :=\n  parts.Pairwise (fun a b => b ≤ a) ∧\n    0 ∉ parts ∧ parts.sum = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k\\ge 1$, the parts of $\\operatorname{pre}_k(\\lambda)$ are the products $\\lambda_{i_1}\\cdots\\lambda_{i_k}$ over all choices $1\\le i_1<\\cdots<i_k\\le\\ell$.",
+      "id": "positional-products",
+      "lean_fragment": "private def ballantinePositionalProducts : List ℕ → ℕ → List ℕ\n  | _, 0 => [1]\n  | [], _ + 1 => []\n  | a :: parts, k + 1 =>\n      (ballantinePositionalProducts parts k).map (fun p => a * p) ++ ballantinePositionalProducts parts (k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each choice of positions contributes one part, and equal products retain their multiplicities. Equality of images is equality of the multisets of parts.",
+      "id": "image-multiplicity",
+      "lean_fragment": "def ballantineElementaryImage (k : ℕ) (parts : List ℕ) : Multiset ℕ :=\n  (ballantinePositionalProducts parts k : Multiset ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $\\ell<k$, the image is the empty partition.",
+      "id": "empty-image",
+      "lean_fragment": "private def ballantinePositionalProducts : List ℕ → ℕ → List ℕ\n  | _, 0 => [1]\n  | [], _ + 1 => []\n  | a :: parts, k + 1 =>\n      (ballantinePositionalProducts parts k).map (fun p => a * p) ++ ballantinePositionalProducts parts (k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 0$ and any two partitions $\\lambda$ and $\\mu$ of $n$, $\\operatorname{pre}_2(\\lambda)=\\operatorname{pre}_2(\\mu)$ if and only if $\\lambda=\\mu$.",
+      "id": "fixed-weight-pairwise-equivalence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∀ left right : List ℕ,\n    ballantinePartitionOfWeight n left →\n    ballantinePartitionOfWeight n right →\n    (ballantineElementaryImage 2 left = ballantineElementaryImage 2 right ↔ left = right)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-805a664f33ac5c847eb8c782a50a144701b9ce72",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement records both directions of the reconstruction claim and counts repeated products. The unique empty partition completes the zero-weight case.",
+      "credit": "Cristina Ballantine, George Beck and Mircea Merca posed the conjecture. Stella Jiahui Li proved it for positive weights in Integers, volume 26, article A16, Theorem 1.",
+      "motivation": "A partition can be summarized by the products of pairs of its parts. The reconstruction question asks whether those products and the original weight determine the partition.",
+      "statement": "For every integer $n\\ge 0$ and any two partitions $\\lambda$ and $\\mu$ of $n$, $\\operatorname{pre}_2(\\lambda)=\\operatorname{pre}_2(\\mu)$ if and only if $\\lambda=\\mu$.",
+      "title": "Reconstructing a partition from its pairwise products and weight"
+    },
+    "zh": {
+      "contribution": "形式陈述保留重构命题的两个方向，并计入重复乘积。空分拆的唯一性补足权重为零的情形。",
+      "credit": "克里斯蒂娜·巴兰坦、乔治·贝克和米尔恰·梅尔恰提出这一猜想。Stella Jiahui Li 在《Integers》第二十六卷 A16 号文章的定理一中证明了正权重情形。",
+      "motivation": "分拆的部件两两相乘后会得到一组带重数的乘积。重构问题问的是，知道这些乘积和原分拆的权重，能否唯一确定原分拆。",
+      "statement": "对每个整数 $n\\ge 0$ 及 $n$ 的任意两个分拆 $\\lambda,\\mu$，有 $\\operatorname{pre}_2(\\lambda)=\\operatorname{pre}_2(\\mu)$ 当且仅当 $\\lambda=\\mu$。",
+      "title": "从两两部件乘积与权重重建分拆"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-172351-373E-PartitionReconstructionFromPairwiseProductsAndWeight",
+  "review_scope": {
+    "boundary_cases": "At weight zero the empty list is the only partition. At positive weight, degree two gives an empty image exactly for the unique singleton of that weight. A list of length exactly two gives one product.",
+    "correspondence": {
+      "conclusion": "Equality of the degree-two product multisets is equivalent to equality of the partition lists.",
+      "correspondence": "The recursion enumerates positional subsets and the multiset coercion preserves the product counts. Weakly decreasing order makes list equality precisely equality of the underlying partitions. The Lean biconditional preserves both directions.",
+      "definitions": "A partition is represented by a weakly decreasing list of positive natural numbers with a specified sum. The degree-two image retains one product for every unordered pair of distinct positions.",
+      "hypotheses": "Both lists have the same natural weight n. The degree is two. Each list may have any length allowed for a partition of n.",
+      "reviewer": "site-review-Cm5R4GwWhEdUBflYZJqcDcgYpOsduUIvBJXmhw_A7z8",
+      "scope": "The frozen claim is the original v1 conjecture. Li's journal Theorem 1 proves every positive-weight instance. At weight zero both inputs must be empty, which completes the statement. https://math.colgate.edu/~integers/aa16/aa16.pdf",
+      "source_statement": "Ballantine, Beck and Merca, arXiv:2408.13346v1 §4 Conjecture 2, with the partition convention of §1 and the positional product-image definition of §4. https://arxiv.org/html/2408.13346v1#Thmconjecture2"
+    },
+    "dependencies": "The target imports Mathlib and uses natural-number arithmetic, lists, and multisets. Its partition and product-image predicates are defined locally. The external papers supply mathematical context and results for this static source review.",
+    "domains": "The weights are natural numbers. The input lists are finite and have positive entries by the partition predicate. Product values and their multiplicities use natural numbers.",
+    "nonvacuity": "At n = 4, [3, 1] and [2, 2] are distinct admissible inputs and their images differ. A partition compared with itself gives equal images and equal inputs.",
+    "preparer": "site-publication-805a664f33ac5c847eb8c782a50a144701b9ce72",
+    "reviewer": "site-review-Cm5R4GwWhEdUBflYZJqcDcgYpOsduUIvBJXmhw_A7z8",
+    "source_sha256": "5591b37a730ef1495afa20c52e5e17f70ec96fb97bf8c969422ae69039bf0a3f",
+    "target_digest": "3af5f202f065080775475d337b5330d80fa7cd4d7999de2af8ed71d636b649dd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Cristina Ballantine",
+      "George Beck",
+      "Mircea Merca"
+    ],
+    "locator": "Partitions and elementary symmetric polynomials - an experimental approach, arXiv 2408.13346v1, Section 4, Conjecture 2.",
+    "path": "README.md",
+    "prior_credit": "Ballantine, Beck and Merca posed the conjecture in the cited arXiv version. Stella Jiahui Li proved the positive-weight case for all partitions. At weight zero the empty partition is unique.",
+    "revision": "805a664f33ac5c847eb8c782a50a144701b9ce72",
+    "sha256": "5591b37a730ef1495afa20c52e5e17f70ec96fb97bf8c969422ae69039bf0a3f"
+  },
+  "source_digest": "5591b37a730ef1495afa20c52e5e17f70ec96fb97bf8c969422ae69039bf0a3f",
+  "sources": {
+    "README.md": {
+      "sha256": "5591b37a730ef1495afa20c52e5e17f70ec96fb97bf8c969422ae69039bf0a3f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The products from choosing exactly the given number of distinct positions. -/\nprivate def ballantinePositionalProducts : List ℕ → ℕ → List ℕ\n  | _, 0 => [1]\n  | [], _ + 1 => []\n  | a :: parts, k + 1 =>\n      (ballantinePositionalProducts parts k).map (fun p => a * p) ++ ballantinePositionalProducts parts (k + 1)\n\n/-- One part per positional choice, with repeated product values retained. -/\ndef ballantineElementaryImage (k : ℕ) (parts : List ℕ) : Multiset ℕ :=\n  (ballantinePositionalProducts parts k : Multiset ℕ)\n\n/-- A partition of weight `n` in weakly decreasing order. -/\ndef ballantinePartitionOfWeight (n : ℕ) (parts : List ℕ) : Prop :=\n  parts.Pairwise (fun a b => b ≤ a) ∧\n    0 ∉ parts ∧ parts.sum = n\n\n/-- Ballantine, Beck and Merca, arXiv:2408.13346v1, §4, Conjecture 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∀ left right : List ℕ,\n    ballantinePartitionOfWeight n left →\n    ballantinePartitionOfWeight n right →\n    (ballantineElementaryImage 2 left = ballantineElementaryImage 2 right ↔ left = right)\n",
+    "state": "preparing",
+    "target_digest": "3af5f202f065080775475d337b5330d80fa7cd4d7999de2af8ed71d636b649dd"
+  },
+  "target_id": "proposition"
+}
