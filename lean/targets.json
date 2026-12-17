@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "3af5f202f065080775475d337b5330d80fa7cd4d7999de2af8ed71d636b649dd",
-      "source": {
-        "revision": "805a664f33ac5c847eb8c782a50a144701b9ce72",
-        "path": "README.md",
-        "sha256": "5591b37a730ef1495afa20c52e5e17f70ec96fb97bf8c969422ae69039bf0a3f",
-        "authors": [
-          "Cristina Ballantine",
-          "George Beck",
-          "Mircea Merca"
-        ],
-        "locator": "Partitions and elementary symmetric polynomials - an experimental approach, arXiv 2408.13346v1, Section 4, Conjecture 2.",
-        "prior_credit": "Ballantine, Beck and Merca posed the conjecture in the cited arXiv version. Stella Jiahui Li proved the positive-weight case for all partitions. At weight zero the empty partition is unique."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $n\\ge 0$ and any two partitions $\\lambda$ and $\\mu$ of $n$, $\\operatorname{pre}_2(\\lambda)=\\operatorname{pre}_2(\\mu)$ if and only if $\\lambda=\\mu$.",
@@ -37,7 +23,45 @@
           "title": "从两两部件乘积与权重重建分拆",
           "value": "形式化从同一权重与带重数的两两部件乘积重建分拆，覆盖权重为零及单部件分拆的空像情形。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At weight zero the empty list is the only partition. At positive weight, degree two gives an empty image exactly for the unique singleton of that weight. A list of length exactly two gives one product.",
+        "correspondence": {
+          "conclusion": "Equality of the degree-two product multisets is equivalent to equality of the partition lists.",
+          "correspondence": "The recursion enumerates positional subsets and the multiset coercion preserves the product counts. Weakly decreasing order makes list equality precisely equality of the underlying partitions. The Lean biconditional preserves both directions.",
+          "definitions": "A partition is represented by a weakly decreasing list of positive natural numbers with a specified sum. The degree-two image retains one product for every unordered pair of distinct positions.",
+          "hypotheses": "Both lists have the same natural weight n. The degree is two. Each list may have any length allowed for a partition of n.",
+          "reviewer": "site-review-Cm5R4GwWhEdUBflYZJqcDcgYpOsduUIvBJXmhw_A7z8",
+          "scope": "The frozen claim is the original v1 conjecture. Li's journal Theorem 1 proves every positive-weight instance. At weight zero both inputs must be empty, which completes the statement. https://math.colgate.edu/~integers/aa16/aa16.pdf",
+          "source_statement": "Ballantine, Beck and Merca, arXiv:2408.13346v1 §4 Conjecture 2, with the partition convention of §1 and the positional product-image definition of §4. https://arxiv.org/html/2408.13346v1#Thmconjecture2"
+        },
+        "dependencies": "The target imports Mathlib and uses natural-number arithmetic, lists, and multisets. Its partition and product-image predicates are defined locally. The external papers supply mathematical context and results for this static source review.",
+        "domains": "The weights are natural numbers. The input lists are finite and have positive entries by the partition predicate. Product values and their multiplicities use natural numbers.",
+        "evidence": {
+          "audit_sha256": "8a4cc62c865a1140474d79ca8c9de3892bde66cf649f2677d202f53e123e7219",
+          "owner_pull_request": 1,
+          "proposal_sha256": "56a9bbb0b16af526661082607e9c3ba1feb75ebdbc23ac8fceb097e474c91554"
+        },
+        "nonvacuity": "At n = 4, [3, 1] and [2, 2] are distinct admissible inputs and their images differ. A partition compared with itself gives equal images and equal inputs.",
+        "preparer": "site-publication-805a664f33ac5c847eb8c782a50a144701b9ce72",
+        "reviewer": "site-review-Cm5R4GwWhEdUBflYZJqcDcgYpOsduUIvBJXmhw_A7z8",
+        "source_sha256": "5591b37a730ef1495afa20c52e5e17f70ec96fb97bf8c969422ae69039bf0a3f",
+        "target_digest": "3af5f202f065080775475d337b5330d80fa7cd4d7999de2af8ed71d636b649dd"
+      },
+      "source": {
+        "authors": [
+          "Cristina Ballantine",
+          "George Beck",
+          "Mircea Merca"
+        ],
+        "locator": "Partitions and elementary symmetric polynomials - an experimental approach, arXiv 2408.13346v1, Section 4, Conjecture 2.",
+        "path": "README.md",
+        "prior_credit": "Ballantine, Beck and Merca posed the conjecture in the cited arXiv version. Stella Jiahui Li proved the positive-weight case for all partitions. At weight zero the empty partition is unique.",
+        "revision": "805a664f33ac5c847eb8c782a50a144701b9ce72",
+        "sha256": "5591b37a730ef1495afa20c52e5e17f70ec96fb97bf8c969422ae69039bf0a3f"
+      },
+      "state": "ready",
+      "target_digest": "3af5f202f065080775475d337b5330d80fa7cd4d7999de2af8ed71d636b649dd"
     }
   }
 }
